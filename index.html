@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistemas Operacionais 🖥️ | Guia Completo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a0c14;
+      --card: #1e2430;
+      --accent: #00d4ff;
+      --accent2: #e94560;
+      --accent3: #0f3460;
+      --accent4: #f9a826;
+      --text: #f0f0f0;
+      --muted: #b2bec3;
+      --success: #00b894;
+      --warning: #fdcb6e;
+      --windows: #00a1f1;
+      --macos: #a2aaad;
+      --linux: #f9a826;
+      --android: #3ddc84;
+      --symbian: #002b6f;
+    }
+
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+      background: radial-gradient(circle at 30% 10%, #2d3436, var(--bg) 80%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Partículas */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 25s infinite linear;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-40px) rotate(180deg); }
+    }
+
+    /* Cabeçalho */
+    header {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.2), transparent 70%);
+      z-index: -1;
+    }
+
+    .glitch {
+      position: relative;
+      font-size: 4rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                  -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                  0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+      animation: glitch 3s infinite;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      2% { transform: translate(-2px, 2px); }
+      4% { transform: translate(-2px, -2px); }
+      6% { transform: translate(2px, 2px); }
+      8% { transform: translate(2px, -2px); }
+      10% { transform: translate(0); }
+      100% { transform: translate(0); }
+    }
+
+    header p {
+      max-width: 800px;
+      margin: 2rem auto;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .typed-text {
+      color: var(--accent2);
+      border-right: 2px solid var(--accent2);
+      padding-right: 5px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: var(--accent2); }
+      50% { border-color: transparent; }
+    }
+
+    /* Seções */
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(30, 36, 48, 0.95), rgba(10, 12, 20, 0.95));
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 50px rgba(0, 212, 255, 0.3);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--accent2);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 1rem 2rem;
+      border-radius: 2rem;
+      border: none;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .tab-btn:hover {
+      background: rgba(0, 212, 255, 0.2);
+    }
+
+    .tab-btn.active {
+      background: rgba(0, 212, 255, 0.3);
+      border-color: var(--accent2);
+    }
+
+    .tab-content {
+      background: rgba(30, 36, 48, 0.8);
+      border-radius: 2rem;
+      padding: 2rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Diagrama */
+    .diagram {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0;
+      background: rgba(0,0,0,0.3);
+      padding: 2rem;
+      border-radius: 2rem;
+    }
+
+    .diagram-box {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      min-width: 150px;
+      text-align: center;
+      border: 2px solid var(--accent);
+    }
+
+    .diagram-arrow {
+      font-size: 2rem;
+      color: var(--accent2);
+    }
+
+    /* SO Cards */
+    .so-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .so-card {
+      background: rgba(0,0,0,0.3);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border-top: 5px solid;
+      cursor: pointer;
+    }
+
+    .so-card:hover {
+      transform: scale(1.05);
+    }
+
+    .windows { border-color: var(--windows); }
+    .macos { border-color: var(--macos); }
+    .linux { border-color: var(--linux); }
+    .android { border-color: var(--android); }
+    .symbian { border-color: var(--symbian); }
+
+    .so-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 3rem auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--windows), var(--macos), var(--linux), var(--android));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      width: calc(50% - 30px);
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+      padding-right: 60px;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: calc(50% + 30px);
+      padding-left: 60px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent2);
+      border: 4px solid var(--bg);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
+    .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+
+    /* Requisitos */
+    .requirements-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .req-item {
+      background: rgba(0,0,0,0.3);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border-left: 5px solid var(--accent);
+    }
+
+    .req-number {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      background: var(--accent2);
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 30px;
+      margin-right: 0.5rem;
+    }
+
+    /* Terminal */
+    .terminal {
+      background: #0a0a1a;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      color: #00ffaa;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27ca3f; }
+
+    /* Progresso */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(30, 36, 48, 0.8);
+      z-index: 1000;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .glitch { font-size: 2.5rem; }
+      .diagram { flex-direction: column; }
+      .diagram-arrow { transform: rotate(90deg); }
+      .timeline::before { left: 30px; }
+      .timeline-item {
+        width: calc(100% - 60px);
+        left: 60px !important;
+        text-align: left !important;
+        padding-left: 60px !important;
+        padding-right: 0 !important;
+      }
+      .timeline-item:nth-child(odd) .timeline-dot { left: -10px; right: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="particles"></div>
+
+  <header>
+    <div class="header-bg"></div>
+    <div class="title-container">
+      <h1 class="glitch">SISTEMAS<span class="glitch"></span><span class="glitch"></span></h1>
+      <h2 style="font-size: 3rem; margin-top: 0.5rem;">OPERACIONAIS 🖥️</h2>
+    </div>
+    <p>O cérebro que comanda a máquina - Windows, macOS, Linux, Android e mais.</p>
+    <p style="margin-top: 1rem;">
+      <span class="typed-text" id="typedText"></span>
+    </p>
+  </header>
+
+  <!-- Seção 1: O que é SO -->
+  <section>
+    <h2 class="section-title fade-in">❓ O que é um Sistema Operacional?</h2>
+    <div class="grid">
+      <div class="card fade-in">
+        <div class="card-icon">🧠</div>
+        <h3>Definição</h3>
+        <p>Conjunto de programas que gerencia recursos do hardware e fornece interface para o usuário.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🔄</div>
+        <h3>Funções</h3>
+        <p>Inicialização, gerenciamento de processos, memória, arquivos, dispositivos e segurança.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🔌</div>
+        <h3>Intermediário</h3>
+        <p>Faz a ponte entre o usuário, os aplicativos e o hardware.</p>
+      </div>
+    </div>
+
+    <div class="diagram fade-in">
+      <div class="diagram-box">
+        <i class="fas fa-user" style="font-size: 2rem; color: var(--accent2);"></i>
+        <h4>USUÁRIO</h4>
+      </div>
+      <div class="diagram-arrow">↓</div>
+      <div class="diagram-box">
+        <i class="fas fa-cog" style="font-size: 2rem; color: var(--accent);"></i>
+        <h4>SISTEMA OPERACIONAL</h4>
+      </div>
+      <div class="diagram-arrow">↓</div>
+      <div class="diagram-box">
+        <i class="fas fa-microchip" style="font-size: 2rem; color: var(--success);"></i>
+        <h4>HARDWARE</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 2: Tipos de SO (Tabs) -->
+  <section>
+    <h2 class="section-title fade-in">📊 Tipos de Sistemas Operacionais</h2>
+    
+    <div class="tabs fade-in">
+      <button class="tab-btn active" onclick="showTypeTab('multiuser')">Multiusuário</button>
+      <button class="tab-btn" onclick="showTypeTab('single-single')">Monousuário/Monotarefa</button>
+      <button class="tab-btn" onclick="showTypeTab('single-multi')">Monousuário/Multitarefa</button>
+      <button class="tab-btn" onclick="showTypeTab('realtime')">Tempo Real</button>
+    </div>
+
+    <div id="multiuser-tab" class="tab-content">
+      <h3>🖥️ Sistema Multiusuário (Complexo)</h3>
+      <p><strong>Definição:</strong> Vários usuários utilizam o mesmo sistema ao mesmo tempo.</p>
+      <p><strong>Funcionamento:</strong> Garante integridade dos processos sem que um atrapalhe o outro.</p>
+      <p><strong>Exemplos:</strong> Unix, VMS, Mainframes</p>
+      <p><strong>Aplicação:</strong> Grandes empresas, servidores, data centers</p>
+      <p><small>⚙️ Usa um escalonador (scheduler) para organizar a execução.</small></p>
+    </div>
+
+    <div id="single-single-tab" class="tab-content" style="display: none;">
+      <h3>📱 Monousuário e Monotarefa</h3>
+      <p><strong>Definição:</strong> Um único usuário executa uma única tarefa por vez.</p>
+      <p><strong>Funcionamento:</strong> Processa apenas uma coisa, depois passa para a próxima.</p>
+      <p><strong>Exemplos:</strong> Palms antigos, GPS, sistemas embarcados simples</p>
+      <p><strong>Aplicação:</strong> Dispositivos com função específica.</p>
+    </div>
+
+    <div id="single-multi-tab" class="tab-content" style="display: none;">
+      <h3>💻 Monousuário e Multitarefa</h3>
+      <p><strong>Definição:</strong> Um usuário executa várias tarefas simultaneamente.</p>
+      <p><strong>Funcionamento:</strong> Processador alterna rapidamente entre tarefas, dando impressão de paralelismo.</p>
+      <p><strong>Exemplos:</strong> Windows, macOS, Linux (uso doméstico)</p>
+      <p><strong>Aplicação:</strong> Computadores pessoais, notebooks.</p>
+      <p><small>📧 Enquanto lê e-mail, pode imprimir e fazer download ao mesmo tempo.</small></p>
+    </div>
+
+    <div id="realtime-tab" class="tab-content" style="display: none;">
+      <h3>⏱️ Sistema Operacional em Tempo Real (Real-Time)</h3>
+      <p><strong>Definição:</strong> Sistema dedicado a um propósito único, sem interface gráfica.</p>
+      <p><strong>Funcionamento:</strong> Executa a mesma função continuamente, com tempo de resposta garantido.</p>
+      <p><strong>Exemplos:</strong> Sistemas de aviões, UTIs hospitalares, controle industrial</p>
+      <p><strong>Aplicação:</strong> Máquinas que exigem precisão e tempo crítico.</p>
+      <p><span style="color: var(--accent2);">⚠️ Se falhar, pode causar desastres!</span></p>
+    </div>
+  </section>
+
+  <!-- Seção 3: Principais SOs -->
+  <section>
+    <h2 class="section-title fade-in">🏢 Principais Sistemas Operacionais</h2>
+    
+    <div class="so-grid">
+      <div class="so-card windows" onclick="showSODetail('windows')">
+        <div class="so-icon"><i class="fab fa-windows"></i></div>
+        <h3>Windows</h3>
+        <p>Microsoft</p>
+      </div>
+      <div class="so-card macos" onclick="showSODetail('macos')">
+        <div class="so-icon"><i class="fab fa-apple"></i></div>
+        <h3>macOS</h3>
+        <p>Apple</p>
+      </div>
+      <div class="so-card linux" onclick="showSODetail('linux')">
+        <div class="so-icon"><i class="fab fa-linux"></i></div>
+        <h3>Linux</h3>
+        <p>Código Aberto</p>
+      </div>
+      <div class="so-card android" onclick="showSODetail('android')">
+        <div class="so-icon"><i class="fab fa-android"></i></div>
+        <h3>Android</h3>
+        <p>Google</p>
+      </div>
+      <div class="so-card symbian" onclick="showSODetail('symbian')">
+        <div class="so-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>Symbian</h3>
+        <p>Nokia (histórico)</p>
+      </div>
+    </div>
+
+    <div id="soDetail" style="background: rgba(30, 36, 48, 0.9); border-radius: 2rem; padding: 2rem; margin-top: 2rem;">
+      <p>Clique em um sistema operacional para ver detalhes.</p>
+    </div>
+  </section>
+
+  <!-- Seção 4: Linha do Tempo -->
+  <section>
+    <h2 class="section-title fade-in">📅 Linha do Tempo</h2>
+    
+    <div class="timeline fade-in">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card" style="padding: 1rem;">
+          <h4>1975</h4>
+          <p>Microsoft fundada por Bill Gates e Paul Allen</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card" style="padding: 1rem;">
+          <h4>1991</h4>
+          <p>Linux criado por Linus Torvalds (Finlândia)</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card" style="padding: 1rem;">
+          <h4>1997</h4>
+          <p>Symbian (Nokia) - primeiros smartphones</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card" style="padding: 1rem;">
+          <h4>2001</h4>
+          <p>Mac OS X 10.0 Cheetah (Apple)</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card" style="padding: 1rem;">
+          <h4>2008</h4>
+          <p>Android (Google)</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card" style="padding: 1rem;">
+          <h4>2012</h4>
+          <p>Symbian descontinuado</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="card" style="padding: 1rem;">
+          <h4>2022</h4>
+          <p>Android 13, macOS Ventura</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 5: Requisitos Mínimos -->
+  <section>
+    <h2 class="section-title fade-in">📋 Requisitos de um SO</h2>
+    
+    <div class="requirements-list fade-in">
+      <div class="req-item">
+        <span class="req-number">1</span>
+        <strong>Instalação de drivers</strong>
+        <p>Permitir adicionar programas para novos hardwares</p>
+      </div>
+      <div class="req-item">
+        <span class="req-number">2</span>
+        <strong>Instalação de aplicativos</strong>
+        <p>Permitir agregar novos programas</p>
+      </div>
+      <div class="req-item">
+        <span class="req-number">3</span>
+        <strong>Interface gráfica</strong>
+        <p>Facilitar o uso sem necessidade de códigos</p>
+      </div>
+      <div class="req-item">
+        <span class="req-number">4</span>
+        <strong>Controle de memória</strong>
+        <p>Gerenciar uso da RAM entre processos</p>
+      </div>
+      <div class="req-item">
+        <span class="req-number">5</span>
+        <strong>Gerenciamento de pastas/arquivos</strong>
+        <p>Organizar dados no disco</p>
+      </div>
+      <div class="req-item">
+        <span class="req-number">6</span>
+        <strong>Capacidade de enviar/receber dados</strong>
+        <p>Conectar-se a dispositivos e internet</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 6: Curiosidades -->
+  <section>
+    <h2 class="section-title fade-in">🤔 Você Sabia?</h2>
+    <div class="terminal fade-in">
+      <div class="terminal-header">
+        <div class="terminal-dot red"></div>
+        <div class="terminal-dot yellow"></div>
+        <div class="terminal-dot green"></div>
+        <span style="margin-left: 1rem;">Curiosidades sobre SOs</span>
+      </div>
+      <div class="terminal-line">> Linux é o sistema mais seguro para bancos e servidores.</div>
+      <div class="terminal-line">> O código do Windows tem mais de 50 milhões de linhas.</div>
+      <div class="terminal-line">> Android é baseado no núcleo do Linux.</div>
+      <div class="terminal-line">> O primeiro sistema operacional com interface gráfica foi o Macintosh.</div>
+      <div class="terminal-line">> Symbian foi descontinuado por causa do Android e iOS.</div>
+      <div class="terminal-line">> Sistemas em tempo real salvam vidas em UTIs e aviões.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="max-width: 800px; margin: 0 auto;">
+      <p>🖥️ <strong>Sistemas Operacionais</strong> - O cérebro que comanda a máquina.</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">
+        Windows, macOS, Linux, Android... cada um com sua história.
+      </p>
+      <div style="margin-top: 2rem;">
+        <a href="#" style="color: var(--muted); text-decoration: none;">← Voltar ao início</a>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.75rem; opacity: 0.5;">
+        Baseado nos estudos de sistemas operacionais
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Inicialização
+    function initParticles() {
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random() * 4 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 20}s`;
+        particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    function initTypedText() {
+      const texts = [
+        "Windows, macOS, Linux, Android...",
+        "O sistema operacional comanda o hardware...",
+        "Multiusuário, multitarefa, tempo real...",
+        "Linux é código aberto e seguro...",
+        "Symbian foi descontinuado em 2012..."
+      ];
+      let index = 0;
+      const typedElement = document.getElementById('typedText');
+      
+      function typeText() {
+        const text = texts[index];
+        typedElement.textContent = '';
+        let charIndex = 0;
+        
+        function typeChar() {
+          if (charIndex < text.length) {
+            typedElement.textContent += text.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeChar, 50);
+          } else {
+            setTimeout(() => deleteText(), 2000);
+          }
+        }
+        
+        function deleteText() {
+          if (typedElement.textContent.length > 0) {
+            typedElement.textContent = typedElement.textContent.slice(0, -1);
+            setTimeout(deleteText, 30);
+          } else {
+            index = (index + 1) % texts.length;
+            setTimeout(typeText, 500);
+          }
+        }
+        typeChar();
+      }
+      typeText();
+    }
+
+    function initScrollAnimations() {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      fadeElements.forEach(el => observer.observe(el));
+    }
+
+    function initProgressBar() {
+      const progressBar = document.getElementById('progressBar');
+      window.addEventListener('scroll', () => {
+        const winHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = (window.scrollY / winHeight) * 100;
+        progressBar.style.width = scrolled + '%';
+      });
+    }
+
+    // Tabs de tipos
+    function showTypeTab(tab) {
+      document.getElementById('multiuser-tab').style.display = 'none';
+      document.getElementById('single-single-tab').style.display = 'none';
+      document.getElementById('single-multi-tab').style.display = 'none';
+      document.getElementById('realtime-tab').style.display = 'none';
+      document.getElementById(`${tab}-tab`).style.display = 'block';
+      
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Detalhes dos SOs
+    function showSODetail(so) {
+      document.querySelectorAll('.so-card').forEach(card => card.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+      
+      const detailDiv = document.getElementById('soDetail');
+      
+      const details = {
+        windows: {
+          title: "Microsoft Windows",
+          desc: "Criado por Bill Gates e Paul Allen (1975). Iniciou com BASIC para Altair, depois DOS. Domina o mercado de desktops. Versões marcantes: Windows 95, XP, 7, 10, 11.",
+          icon: '<i class="fab fa-windows" style="font-size: 3rem; color: var(--windows);"></i>'
+        },
+        macos: {
+          title: "macOS (Apple)",
+          desc: "Lançado em 2001 (Mac OS X 10.0 Cheetah). Conhecido pela beleza, funcionalidade e integração hardware-software. Não roda em PCs comuns. Versões: Jaguar, Panther, Ventura.",
+          icon: '<i class="fab fa-apple" style="font-size: 3rem; color: var(--macos);"></i>'
+        },
+        linux: {
+          title: "Linux",
+          desc: "Criado por Linus Torvalds (1991) na Finlândia. Código aberto, seguro, personalizável. Distribuições: Ubuntu, Mint, Fedora, Debian. Muito usado em servidores.",
+          icon: '<i class="fab fa-linux" style="font-size: 3rem; color: var(--linux);"></i>'
+        },
+        android: {
+          title: "Android",
+          desc: "Criado pelo Google (2008). Baseado no núcleo Linux. Código aberto, flexível para fabricantes. Presente em celulares, tablets, TVs. Versões com nomes de doces (Cupcake, Oreo, Pie).",
+          icon: '<i class="fab fa-android" style="font-size: 3rem; color: var(--android);"></i>'
+        },
+        symbian: {
+          title: "Symbian",
+          desc: "Criado pela Nokia (1997). Usado em celulares Nokia e Sony Ericsson. Foi descontinuado em 2012 devido à concorrência de Android e iOS.",
+          icon: '<i class="fas fa-mobile-alt" style="font-size: 3rem; color: var(--symbian);"></i>'
+        }
+      };
+      
+      const d = details[so];
+      detailDiv.innerHTML = `
+        <div style="text-align: center; margin-bottom: 1rem;">${d.icon}</div>
+        <h3 style="text-align: center;">${d.title}</h3>
+        <p>${d.desc}</p>
+      `;
+    }
+
+    // Inicializar
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      initTypedText();
+      initScrollAnimations();
+      initProgressBar();
+    });
+  </script>
+</body>
+</html>
